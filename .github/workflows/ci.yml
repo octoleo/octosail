@@ -125,7 +125,6 @@ jobs:
 
   vdm-package:
     name: Test the installed DEB on Ubuntu ${{ matrix.ubuntu }}
-    needs: [lint, test, action-smoke]
     runs-on: ubuntu-${{ matrix.ubuntu }}
     timeout-minutes: 20
     strategy:
@@ -173,7 +172,7 @@ jobs:
 
   vdm-publish:
     name: Publish to OctoLeo APT
-    needs: vdm-package
+    needs: [vdm-package, lint, test, action-smoke]
     if: >-
       github.server_url == 'https://github.com' &&
       github.repository == 'octoleo/octosail' &&
