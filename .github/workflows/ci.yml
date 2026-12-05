@@ -162,6 +162,12 @@ jobs:
         shell: bash
         run: |
           bin=/usr/bin
+          if [[ $UBUNTU_VERSION == 24.04 ]]; then
+            bash scripts/install-deps.sh
+            [[ $(aws --version) == aws-cli/2* ]]
+          else
+            [[ $(/usr/bin/aws --version) == aws-cli/2* ]]
+          fi
           OCTOSAIL_BIN="$bin/octosail" make test
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: github.ref_type == 'tag'

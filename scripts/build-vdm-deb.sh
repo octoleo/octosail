@@ -27,6 +27,11 @@ install -d "$stage/DEBIAN" "$stage/usr/bin" "$stage/usr/share/doc/octosail"
 install -m 0644 LICENSE "$stage/usr/share/doc/octosail/copyright"
 make install PREFIX=/usr DESTDIR="$stage"
 
+dependencies='bash, ca-certificates, curl, openssh-client, jq'
+if [[ $ubuntu == 26.04 ]]; then
+    dependencies+=', awscli (>= 2)'
+fi
+
 cat >"$stage/DEBIAN/control" <<EOF
 Package: octosail
 Version: $version
@@ -34,7 +39,7 @@ Architecture: amd64
 Maintainer: OctoLeo <5607939+Llewellynvdm@users.noreply.github.com>
 Section: utils
 Priority: optional
-Depends: bash, ca-certificates, curl, openssh-client, jq, awscli (>= 2)
+Depends: $dependencies
 Homepage: https://github.com/octoleo/octosail
 Description: Manage Amazon Lightsail instances from the command line
 EOF

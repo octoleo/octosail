@@ -17,6 +17,9 @@ serves stable releases for Ubuntu 24.04 (Noble) and 26.04 (Resolute) on AMD64.
 From a trusted checkout, run the feed setup once. It verifies the registry key
 against [.github/vdm-apt-fingerprint](.github/vdm-apt-fingerprint) and configures APT's `Signed-By` keyring.
 
+On Ubuntu 24.04, [install AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+separately. Ubuntu 26.04 installs it through APT.
+
 ```bash
 sudo bash scripts/configure-vdm-apt.sh
 sudo apt update
