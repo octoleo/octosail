@@ -10,6 +10,25 @@ GitHub Actions: spin up an instance, run commands on it over SSH, copy files in 
 delete it again — automatically, with guaranteed cleanup, documented exit codes and outputs for
 every step. It also stops, starts, reboots, inspects and firewalls the instances you already own.
 
+## Ubuntu packages
+
+The [OctoLeo package feed](https://get.vastdevelopmentmethod.com/assets/install.html?owner=octoleo)
+serves stable releases for Ubuntu 24.04 (Noble) and 26.04 (Resolute) on AMD64.
+From a trusted checkout, run the feed setup once. It verifies the registry key
+against [.github/vdm-apt-fingerprint](.github/vdm-apt-fingerprint) and configures APT's `Signed-By` keyring.
+
+On Ubuntu 24.04, [install AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+separately. Ubuntu 26.04 installs it through APT.
+
+```bash
+sudo bash scripts/configure-vdm-apt.sh
+sudo apt update
+apt-cache policy octosail
+sudo apt install octosail
+sudo apt install --only-upgrade octosail
+sudo apt remove octosail
+```
+
 ## Table of Contents
 
 - [Quick start (CLI)](#quick-start-cli)
